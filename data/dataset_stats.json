@@ -1,0 +1,152 @@
+{
+  "settings": {
+    "seed": 42,
+    "min_answer_words": 15,
+    "max_answer_words": 350,
+    "min_question_words": 3,
+    "max_question_chars": 1500
+  },
+  "files_used": 36,
+  "files_dropped": [
+    {
+      "file": "2021_01_25_the-joe-rogan-experience-1169-elon-musk-i-english.txt",
+      "reason": "duplicate of 2021_04_21_the-joe-rogan-experience-1169-elon-musk-the-full-interview.txt"
+    },
+    {
+      "file": "2021_01_28_the-joe-rogan-experience-1169-elon-musk-ii-english.txt",
+      "reason": "duplicate of 2021_04_21_the-joe-rogan-experience-1169-elon-musk-the-full-interview.txt"
+    },
+    {
+      "file": "2021_02_03_the-joe-rogan-experience-1169-elon-musk-iii-english.txt",
+      "reason": "duplicate of 2021_04_21_the-joe-rogan-experience-1169-elon-musk-the-full-interview.txt"
+    },
+    {
+      "file": "2021_02_09_the-joe-rogan-experience-1169-elon-musk-iv-english.txt",
+      "reason": "duplicate of 2021_04_21_the-joe-rogan-experience-1169-elon-musk-the-full-interview.txt"
+    },
+    {
+      "file": "2021_02_24_the-joe-rogan-experience-1169-elon-musk-v-english.txt",
+      "reason": "duplicate of 2021_04_21_the-joe-rogan-experience-1169-elon-musk-the-full-interview.txt"
+    },
+    {
+      "file": "2021_03_02_the-joe-rogan-experience-1470-elon-musk-i-english.txt",
+      "reason": "duplicate of 2021_04_10_the-joe-rogan-experience-1470-elon-musk-the-full-interview.txt"
+    },
+    {
+      "file": "2021_03_17_the-joe-rogan-experience-1470-elon-musk-ii-english.txt",
+      "reason": "duplicate of 2021_04_10_the-joe-rogan-experience-1470-elon-musk-the-full-interview.txt"
+    },
+    {
+      "file": "2021_03_27_starship-presentation-2019-english.txt",
+      "reason": "monologue (no questions)"
+    },
+    {
+      "file": "2021_03_30_the-joe-rogan-experience-1470-elon-musk-iii-english.txt",
+      "reason": "duplicate of 2021_04_10_the-joe-rogan-experience-1470-elon-musk-the-full-interview.txt"
+    },
+    {
+      "file": "2021_04_01_the-joe-rogan-experience-1470-elon-musk-iv-english.txt",
+      "reason": "duplicate of 2021_04_10_the-joe-rogan-experience-1470-elon-musk-the-full-interview.txt"
+    },
+    {
+      "file": "2021_04_04_2020-annual-shareholder-meeting-and-battery-day-i-shareholder-presentation-english.txt",
+      "reason": "duplicate of 2021_04_24_2020-annual-shareholder-meeting-and-battery-day-all-in-one-version-english.txt"
+    },
+    {
+      "file": "2021_04_08_2020-annual-shareholder-meeting-and-battery-day-ii-battery-day-presentation-1-2-english.txt",
+      "reason": "duplicate of 2021_04_24_2020-annual-shareholder-meeting-and-battery-day-all-in-one-version-english.txt"
+    },
+    {
+      "file": "2021_04_13_2020-annual-shareholder-meeting-and-battery-day-iii-battery-day-presentation-2-2.txt",
+      "reason": "duplicate of 2021_04_24_2020-annual-shareholder-meeting-and-battery-day-all-in-one-version-english.txt"
+    },
+    {
+      "file": "2021_04_19_2020-annual-shareholder-meeting-and-battery-day-iv-questions-and-answers.txt",
+      "reason": "duplicate of 2021_04_24_2020-annual-shareholder-meeting-and-battery-day-all-in-one-version-english.txt"
+    },
+    {
+      "file": "2021_04_23_entrepreneurship-on-khan-academy-interview-by-sal-khan-with-elon-musk.txt",
+      "reason": "duplicate of 2021_04_29_khan-academys-interview-with-elon-musk-in-2013-all-in-one-version-english.txt"
+    },
+    {
+      "file": "2021_04_28_khan-academys-entrepreneurship-interview-with-elon-musk-part-2-2013-english.txt",
+      "reason": "duplicate of 2021_04_29_khan-academys-interview-with-elon-musk-in-2013-all-in-one-version-english.txt"
+    },
+    {
+      "file": "2021_05_07_neuralink-demo-event-2020-i-the-presentation.txt",
+      "reason": "monologue (no questions)"
+    },
+    {
+      "file": "2021_06_13_model-s-plaid-delivery-event-english.txt",
+      "reason": "monologue (no questions)"
+    },
+    {
+      "file": "2021_08_31_tesla-ai-day-the-presentation-i.txt",
+      "reason": "monologue (no questions)"
+    },
+    {
+      "file": "2021_11_04_codecon-2021-ii-english.txt",
+      "reason": "duplicate of 2021_10_07_codecon-2021-english.txt"
+    }
+  ],
+  "pair_counts": {
+    "1_raw_pairs": 2383,
+    "2_kept_pairs": 1176,
+    "answers_truncated": 30,
+    "drop_short_answer": 1123,
+    "drop_short_question": 84
+  },
+  "split_pairs": {
+    "train": 930,
+    "val": 117,
+    "test": 129
+  },
+  "split_files": {
+    "train": [
+      "2020_12_11_axel-springer-award-2020.txt",
+      "2021_01_21_ted-talk-2017-english.txt",
+      "2021_03_08_axel-springer-award-2020-pioneers-talk-english.txt",
+      "2021_04_10_the-joe-rogan-experience-1470-elon-musk-the-full-interview.txt",
+      "2021_04_21_the-joe-rogan-experience-1169-elon-musk-the-full-interview.txt",
+      "2021_04_24_2020-annual-shareholder-meeting-and-battery-day-all-in-one-version-english.txt",
+      "2021_04_29_khan-academys-interview-with-elon-musk-in-2013-all-in-one-version-english.txt",
+      "2021_05_27_neuralink-demo-event-2020-ii-questions-and-answers.txt",
+      "2021_06_07_third-row-tesla-podcast-elon-musks-story-part-i-english.txt",
+      "2021_06_29_third-row-tesla-podcast-elon-musks-story-part-ii-english.txt",
+      "2021_08_14_third-row-tesla-podcast-elon-musks-story-part-3.txt",
+      "2021_10_07_codecon-2021-english.txt",
+      "2021_11_19_tesla-ai-day-the-tesla-bot.txt",
+      "2022_01_18_lex-fridman-ai-podcast-iii-part-1.txt",
+      "2022_01_23_lex-fridman-podcast-iii-part-2.txt",
+      "2022_01_29_lex-fridman-ai-podcast-iii-part-3.txt",
+      "2022_02_16_lex-fridmans-ai-podcast-iii-part-4.txt",
+      "2022_04_19_lex-fridman-podcast-iii-part-5.txt",
+      "2022_06_23_ted-interview-2022-at-giga-texas-part-1.txt",
+      "2022_10_01_ted-interview-2022-part-2.txt",
+      "2022_11_11_advertising-and-the-future.txt",
+      "2023_04_28_master-plan-3.txt",
+      "2023_05_02_real-time-bill-maher-en.txt"
+    ],
+    "val": [
+      "2020_12_22_lex-fridmans-artificial-intelligence-podcast-i-2.txt",
+      "2021_01_13_lex-fridmans-artificial-intelligence-podcast-ii.txt",
+      "2021_03_15_interview-with-elon-musk-on-chinese-television-2015-english.txt",
+      "2021_12_17_wall-street-journal-interview-2021-english.txt"
+    ],
+    "test": [
+      "2021_02_16_1-on-1-with-sandy-munro-english.txt",
+      "2021_03_10_elon-musk-on-how-to-build-the-future-interview-with-sam-altman-english.txt",
+      "2021_03_21_everyday-astronaut-a-conversation-with-elon-musk-about-starship-english.txt",
+      "2021_09_26_world-internet-conference-china-2021-english.txt",
+      "2021_12_18_times-2021-person-of-the-year.txt",
+      "2022_03_23_giga-berlin-delivery-day.txt",
+      "2023_01_13_ron-baron.txt",
+      "2023_01_19_ron-baron-ii.txt",
+      "2023_03_17_wgs2023-english.txt"
+    ]
+  },
+  "answer_words": {
+    "mean": 90.0,
+    "median": 64
+  }
+}
