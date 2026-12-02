@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+elon_data/raw/
+.DS_Store
+Thumbs.db
+.vscode/
+.ipynb_checkpoints/
