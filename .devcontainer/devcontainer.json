@@ -1,0 +1,9 @@
+{
+  "name": "Talk Like Elon",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y cmake build-essential && pip install huggingface_hub fastapi uvicorn requests",
+  "forwardPorts": [
+    8000
+  ],
+  "remoteUser": "vscode"
+}
