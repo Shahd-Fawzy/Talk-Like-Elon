@@ -13,6 +13,10 @@ from huggingface_hub import hf_hub_download
 from llama_cpp import Llama
 from pydantic import BaseModel, Field, field_validator
 
+from pathlib import Path
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
+
 from app.config import (
     BASE_MODEL_ID,
     CONTEXT_SIZE,
@@ -169,3 +173,13 @@ def chat(body: ChatRequest, request: Request) -> ChatResponse:
 
     latency_ms = round((time.perf_counter() - started_at) * 1000)
     return ChatResponse(answer=answer.strip(), latency_ms=latency_ms)
+
+UI_DIR = Path(__file__).resolve().parent.parent / "ui"
+
+if UI_DIR.is_dir():
+
+    @app.get("/", include_in_schema=False)
+    def root() -> RedirectResponse:
+        return RedirectResponse(url="/ui/")
+
+    app.mount("/ui", StaticFiles(directory=UI_DIR, html=True), name="ui")
