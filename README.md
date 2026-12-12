@@ -48,12 +48,27 @@ interviews ──► cleaned transcripts ──► 1,176 Q&A pairs ──► LoR
 
 ### Locally
 
+Use **Python 3.10–3.12**. Prebuilt CPU packages of `llama-cpp-python` exist for these versions; with newer Python, pip tries to compile it from source.
+
+**Linux / macOS (bash)**
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt  # needs a C/C++ compiler and cmake for llama-cpp-python
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
+
+**Windows (PowerShell)**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install --only-binary=llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu -r requirements.txt
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+The extra index provides a prebuilt `llama-cpp-python`, so no C++ compiler is needed. If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once. You can also skip activation and call `.\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000` directly.
 
 Then open <http://localhost:8000/>.
 
@@ -82,8 +97,8 @@ Talk-Like-Elon/
 ├── data/                            Part 2 – final dataset
 │   ├── elon_qa.json                 1,176 Q&A pairs with train / val / test split
 │   └── dataset_stats.json           counts after each step + split file lists
-├── base-fine-tuned-models.ipynb     Parts 3–4 – base model choice, LoRA fine-tuning, evaluation (Kaggle)
-├── quantization-notebook.ipynb      Part 5 – GGUF Q4_K_M, FP16 vs Q4 comparison, HF upload (Kaggle)
+├── notebook.ipynb                   Parts 3–5 – base model choice, LoRA fine-tuning, evaluation,
+│                                    Q4_K_M evaluation, HF upload (Kaggle)
 ├── app/                             Part 6 – FastAPI service
 │   ├── main.py                      /health, /chat, serves the UI at /ui/
 │   └── config.py                    model repo, system prompt, inference settings
@@ -218,7 +233,15 @@ These pairs were kept to preserve the dataset size. Validation and test avoid mo
 
 ## Part 3 – Base model choice and fine-tuning
 
-**Notebook:** `base-fine-tuned-models.ipynb` (sections 1–7). Run on **Kaggle**, GPU **T4**, Internet on. The notebook downloads `data/elon_qa.json` from this repository.
+**Notebook:** `notebook.ipynb`, Part 1 (sections 1–7). The whole project uses this one notebook:
+
+| Notebook part | Sections | README |
+|---|---|---|
+| Part 1 – Base model and fine-tuning | 1–7 | Part 3 |
+| Part 2 – Evaluation: base vs fine-tuned | 8–14 | Part 4 |
+| Part 3 – Quantization (Q4_K_M) | 15–28 | Part 5 |
+
+Run it on **Kaggle** with accelerator **GPU T4 x2** (only one GPU is used) and Internet on. It downloads `data/elon_qa.json` from this repository. Sections 15–28 also need an earlier quantization run attached as input, and an `HF_TOKEN` secret for the upload (see Part 5).
 
 ### System prompt
 
@@ -258,13 +281,13 @@ Shared settings: 4-bit base, Llama 3.1 chat template, LoRA on `q/k/v/o/gate/up/d
 
 **Why 1 epoch and a repetition penalty.** A first run with 2 epochs plateaued after epoch 1 (val loss 2.53 → 2.45, then flat). Without a penalty, 52 of 129 fine-tuned test answers repeated the same sentence 3+ times. With 1 epoch and `repetition_penalty = 1.15` that dropped to 0. The same penalty is used in the API.
 
-**Outputs** (Kaggle `/kaggle/working`): `elon_lora/` (chosen adapter + tokenizer), `training_summary.json`, `variant_comparison.{json,csv}`, `base_model_results.json`, `loss_curve.png`, `validation_loss_by_setting.png`.
+**Outputs** (Kaggle `/kaggle/working`): `elon_lora/` (chosen adapter + tokenizer), `lora_<setting>/` (adapter of each setting), `training_summary.json`, `variant_comparison.{json,csv}`, `base_model_results.json`, `base_model_summary.csv`, `loss_curve.png`, `validation_loss_by_setting.png`.
 
 ---
 
 ## Part 4 – Evaluation: base vs fine-tuned
 
-**Notebook:** `base-fine-tuned-models.ipynb` (sections 8–14). All **129 test questions** are answered twice by the same loaded model: once with the LoRA adapter switched off (base) and once with it on (fine-tuned). Greedy decoding, 256 new tokens, penalty 1.15.
+**Notebook:** `notebook.ipynb`, Part 2 (sections 8–14). All **129 test questions** are answered twice by the same loaded model: once with the LoRA adapter switched off (base) and once with it on (fine-tuned). Greedy decoding, 256 new tokens, penalty 1.15.
 
 ### Automatic measures
 
@@ -294,11 +317,11 @@ A local `Qwen2.5-7B-Instruct` (4-bit) saw the question, Elon's real answer and t
 | Tie (orders disagreed) | 38 | 29.5% |
 | Fine-tuned | 4 | 3.1% |
 
-The judge prefers the longer, more polished and more "informative" base answers. This conflicts with the style measures above and is a known bias of LLM judges toward length and assistant-style writing. We therefore also prepared a blind human check: `human_check_sheet.csv` holds 20 random questions with the answers shuffled, and `human_check_key.csv` holds the key. Votes are added by uploading `human_check_votes.csv` and re-running the notebook.
+The judge prefers the longer, more polished and more "informative" base answers. This conflicts with the style measures above and is a known bias of LLM judges toward length and assistant-style writing. We therefore also prepared a blind human check: `human_check_sheet.csv` holds 20 random questions with the answers shuffled, and `human_check_key.csv` holds the key. Votes are added by uploading `human_check_votes.csv` and re-running the notebook. No votes have been added yet, so there is no human result to report.
 
 ### Failure cases
 
-Picked from 88 automatically flagged candidates (loops, judge preferred base, lowest meaning similarity, cut off):
+Picked from 88 automatically flagged candidates (answers that loop, lost to the base model in the judge, or are among the 10 lowest meaning similarities):
 
 | id | Category | What went wrong |
 |---|---|---|
@@ -315,7 +338,7 @@ Picked from 88 automatically flagged candidates (loops, judge preferred base, lo
 
 ## Part 5 – Quantization and Hugging Face
 
-**Notebook:** `quantization-notebook.ipynb` (Kaggle, T4 + CPU). It takes the `elon_lora` adapter from Part 3 and checks its SHA-256 (it matches `lora_B_rank32_lr2e-4`).
+**Notebook:** `notebook.ipynb`, Part 3 (sections 15–28). It takes the `elon_lora` adapter from Part 3 and checks its SHA-256 (it matches `lora_B_rank32_lr2e-4`).
 
 ### Pipeline
 
@@ -325,20 +348,20 @@ Picked from 88 automatically flagged candidates (loops, judge preferred base, lo
 4. Serve the GGUF with `llama-server` on CPU and answer all 129 test questions with the same prompt and settings (`temperature 0`, 256 tokens, `repeat_penalty 1.15`, `repeat_last_n 4096`).
 5. Compare with the merged FP16 model, write a model card, and upload everything to Hugging Face.
 
-The notebook in the repo is a resumed run. It reuses the FP16 predictions and the Q4_K_M file from the first run (steps 1–3) and re-runs steps 4–5.
+**Steps 1–3 are not in the notebook.** They were done in an earlier Kaggle run. `notebook.ipynb` loads that run's FP16 predictions and Q4_K_M file from `OLD_RUN_DIR` (section 19) and runs only steps 4–5. To re-run it, attach that run's output as a notebook input, or change `OLD_RUN_DIR`.
 
 ### FP16 vs Q4_K_M (129 test questions)
 
 | Measure | Merged FP16 | Q4_K_M GGUF |
 |---|---|---|
-| File size | 5.99 GB | **1.88 GB** (−68.6%) |
+| File size | 5.99 GB (as F16 GGUF) | **1.88 GB** (−68.6%) |
 | Word-overlap F1 | 0.238 | 0.247 |
 | Repeated 3-gram ratio | 0.0148 | 0.0158 |
 | Mean answer length | 95.3 words | 94.3 words |
 
 Quality stays essentially the same after 4-bit quantization while the file shrinks by about two thirds.
 
-**Speed.** In this notebook FP16 ran in Transformers on the T4 GPU (27.0 tok/s, 4.4 s per answer), and Q4_K_M ran in llama.cpp on the Kaggle CPU (6.5 tok/s, 17.9 s per answer, ~6.7 GB RSS). Those runs used different hardware and are not a speed comparison. The fair comparison in `report.pdf` used both GGUFs on the same T4 and 20 questions: Q4_K_M was **1.99× faster** (66.9 vs 33.7 tok/s) and used **61% less GPU memory** (2.66 vs 6.78 GB).
+**Speed.** FP16 ran in Transformers on the T4 GPU in the earlier run (27.0 tok/s, 4.4 s per answer), and Q4_K_M ran in llama.cpp on the Kaggle CPU in this notebook (6.5 tok/s, 17.9 s per answer, ~6.7 GB RSS). Those runs used different hardware and are not a speed comparison. The fair comparison in `report.pdf` used both GGUFs on the same T4 and 20 questions: Q4_K_M was **1.99× faster** (66.9 vs 33.7 tok/s) and used **61% less GPU memory** (2.66 vs 6.78 GB).
 
 ### Published files
 
